@@ -1,0 +1,1 @@
+import{json,method,cookie}from"./_shared/common.mjs";export default async e=>e.httpMethod==="POST"?json(200,{ok:true},{"Set-Cookie":cookie("",0)}):method("POST");
