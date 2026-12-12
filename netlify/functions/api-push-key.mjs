@@ -1,0 +1,1 @@
+import{authenticated,json,method}from"./_shared/common.mjs";export default async e=>{if(e.httpMethod!=="GET")return method("GET");if(!authenticated(e))return json(401,{error:"Sign in required"});return json(200,{publicKey:process.env.VAPID_PUBLIC_KEY||null})};
