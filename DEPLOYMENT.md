@@ -30,7 +30,7 @@ After adding variables, trigger a fresh deploy.
 4. Keep the dashboard open on the mounted tablet; staff can also add it to their phone home screens.
 
 ## Import behavior
-- The app syncs every 10 minutes on published Netlify deployments; the dashboard checks for changes every 60 seconds while open. Staff can also run a manual sync.
+- The first sync imports scheduled pickup orders created in the previous 365 days. Later syncs query only orders Square has created or updated since the previous sync (with a five-minute overlap). The scheduled sync runs every 5 minutes on published Netlify deployments; the dashboard checks for changes every 60 seconds while open. Staff can also run a manual sync.
 - It imports orders created during the previous 12 months that include a scheduled Square `PICKUP` fulfillment and a `pickup_at` timestamp. ASAP counter orders are ignored.
 - POS preorders need to be entered with scheduled pickup fulfillment details so their pickup dates are machine-readable.
 - Square orders and payments are never changed by this app. Production statuses are stored separately in Supabase.
