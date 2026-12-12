@@ -1,0 +1,1 @@
+import{authenticated,json,method}from"./_shared/common.mjs";import{syncSquare}from"./_shared/square.mjs";export default async e=>{if(e.httpMethod!=="POST")return method("POST");if(!authenticated(e))return json(401,{error:"Please sign in again."});try{return json(200,await syncSquare())}catch(x){console.error(x);return json(502,{error:x.message})}};
