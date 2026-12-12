@@ -1,0 +1,1 @@
+import{validPin,sessionToken,json,method,cookie,body}from"./_shared/common.mjs";export default async e=>{if(e.httpMethod!=="POST")return method("POST");try{if(!validPin(body(e).pin))return json(401,{error:"Team access code not accepted."});return json(200,{ok:true},{"Set-Cookie":cookie(sessionToken())})}catch(x){return json(503,{error:x.message})}};
