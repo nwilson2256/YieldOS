@@ -1,0 +1,1 @@
+import{authenticated,json,method}from"./_shared/common.mjs";export default async e=>e.httpMethod==="GET"?json(200,{authenticated:authenticated(e)}):method("GET");
