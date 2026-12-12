@@ -1,6 +1,6 @@
 import { env, db } from "./common.mjs";
 const ROOT="https://connect.squareup.com";
-async function square(path,payload){const r=await fetch(ROOT+path,{method:payload?"POST":"GET",headers:{Authorization:"Bearer "+env("SQUARE_ACCESS_TOKEN"),"Square-Version":process.env.SQUARE_API_VERSION||"2026-11-18","Content-Type":"application/json"},body:payload?JSON.stringify(payload):undefined});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{}if(!r.ok)throw new Error("Square API: "+(data.errors||[]).map(e=>e.detail||e.code).join("; "||("HTTP "+r.status)));return data}
+async function square(path,payload){const r=await fetch(ROOT+path,{method:payload?"POST":"GET",headers:{Authorization:"Bearer "+env("SQUARE_ACCESS_TOKEN"),"Square-Version":process.env.SQUARE_API_VERSION||"2026-11-18","Content-Type":"application/json"},body:payload?JSON.stringify(payload):undefined});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{}if(!r.ok){const detail=(data.errors||[]).map(e=>e.detail||e.code).join("; ")||("HTTP "+r.status);throw new Error("Square API: "+detail)}return data}
 function chunks(xs,n=100){const a=[];for(let i=0;i<xs.length;i+=n)a.push(xs.slice(i,i+n));return a}
 async function getOrders(lastSync) {
   const since = lastSync ? new Date(new Date(lastSync).getTime() - 5 * 60 * 1000) : (() => {
