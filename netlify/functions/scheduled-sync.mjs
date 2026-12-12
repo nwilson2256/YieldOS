@@ -1,0 +1,1 @@
+import{syncSquare}from"./_shared/square.mjs";export const config={schedule:"*/10 * * * *"};export default async()=>{const result=await syncSquare();console.log("Annex Square sync:",result);return new Response("ok")};
